@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JAVKA</title>
+<body>
+    <label for="ter">Podaj rok teraźniejzsy</label><br>
+    <input type="number" id="ter"><br>
+    <label for="ur">Podaj rok urodzenia</label><br>
+    <input type="number" id="ur"><br><br>
+    <input type="button" value="Oblicz" onclick="oblicz()">
+    <p id="wynik"></p>
+    <script>
+        function oblicz(){
+            let ter = Number(document.getElementById('ter').value);
+            let ur = Number(document.getElementById('ur').value);
+            let wiek = ter - ur;
+            if (wiek < 18) {
+            document.getElementById('wynik').innerHTML = "Masz " + wiek + " lat. Nie możesz mieć prawa jazdy ani być prezydentem";
+        } 
+        else if (wiek >= 18 && wiek <35) { 
+            document.getElementById('wynik').innerHTML = "Masz " + wiek + " lat. Możesz mieć prawo jazdy ale nie możesz być prezydentem";
+        } 
+        else {
+            document.getElementById('wynik').innerHTML = "Masz " + wiek + " lat. Możesz mieć prawo jazdy i być prezydentem";
+        }
+
+        }
+    </script>
+
+</body>
+</html>
